@@ -104,11 +104,11 @@ For TypeScript, JavaScript, Sass, Ruby, and other parts, some of us use other ed
    - Select a Java 25 JDK. While other JDKs might work, GoCD now ships with LTS versions only so you will be safest with that. There is an IntelliJ `mise` plugin which can auto-select this for you, if you are both using mise, and install this plugin.
    - Change the project language level to Java 21.
 
-   ![](images/ProjectSettings.png)
+     ![](images/ProjectSettings.png)
 
    - **OPTIONAL for IDEA Ultimate Edition**: Setup a JRuby SDK (use `$GOCD_HOME/server/scripts/jruby`) as the JRuby binary (Ruby support is only available to Ultimate Edition users)
 
-   ![](images/JRubySDK.png)
+     ![](images/JRubySDK.png)
 
 - Open Gradle Settings
 
@@ -268,21 +268,21 @@ Here are some RSpec specific commands you may find useful —
     2. Select "Modules" in the "Project Structure" dialog
     3. Navigate to "server>server_test" and right-click to add "JRuby" (select the right jruby version). Then right click to add "JRuby on Rails"
 
-    ![](images/idea-configure-module-add-jruby.png)
+       ![](images/idea-configure-module-add-jruby.png)
 
-    ![](images/idea-configure-module-add-rails.png)
+       ![](images/idea-configure-module-add-rails.png)
 
 2. Configure the default RSpec run configuration
 
-  1. Open `Run -> Edit configurations...`
-  2. Click `Edit configuration templates...` and find the `RSpec` default configuration
-  3. Check the `Use custom RSpec runner script` checkbox
-  4. Select `rspec` from `<project-directory>/server/scripts/jruby/rspec`
-  5. Set the working directory to `<project-directory>/server/src/main/webapp/WEB-INF/rails`
-  6. Set the `Ruby SDK` option to `Use other SDK and 'rspec' gem` with the dropdown set to the correct version of JRuby that you configured above, e.g `jruby-9.3.7.0`
-     ![](images/idea-configure-rspec.png)
-  7. Click `Apply` to save
-  8. Open a spec file and run it `Run -> Run 'somefile_spec.rb'`, or `Ctrl+Shift+F10`
+    1. Open `Run -> Edit configurations...`
+    2. Click `Edit configuration templates...` and find the `RSpec` default configuration
+    3. Check the `Use custom RSpec runner script` checkbox
+    4. Select `rspec` from `<project-directory>/server/scripts/jruby/rspec`
+    5. Set the working directory to `<project-directory>/server/src/main/webapp/WEB-INF/rails`
+    6. Set the `Ruby SDK` option to `Use other SDK and 'rspec' gem` with the dropdown set to the correct version of JRuby that you configured above, e.g `jruby-9.3.7.0`
+       ![](images/idea-configure-rspec.png)
+    7. Click `Apply` to save
+    8. Open a spec file and run it `Run -> Run 'somefile_spec.rb'`, or `Ctrl+Shift+F10`
 
 ### 3.4: Working on TypeScript/Webpack single page apps
 
