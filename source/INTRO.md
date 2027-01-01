@@ -95,11 +95,11 @@ For TypeScript, JavaScript, Sass, Ruby, and other parts, some of us use other ed
 
 2. After the preparation phase has succeeded, open the project in IDEA by opening the `build.gradle` file in the top level of the working directory and choosing to "Open as Project".
 
-- At this point, IntelliJ IDEA is probably prompting you if you want to import the project using gradle. Click *Import Gradle Project*.
+3. At this point, IntelliJ IDEA is probably prompting you if you want to import the project using gradle. Click *Import Gradle Project*.
 
-  ![](./images/GradleImport.png)
+   ![](./images/GradleImport.png)
 
-- Open project settings.
+4. Open project settings.
 
    - Select a Java 25 JDK. While other JDKs might work, GoCD now ships with LTS versions only so you will be safest with that. There is an IntelliJ `mise` plugin which can auto-select this for you, if you are both using mise, and install this plugin.
    - Change the project language level to Java 21.
@@ -110,27 +110,27 @@ For TypeScript, JavaScript, Sass, Ruby, and other parts, some of us use other ed
 
      ![](images/JRubySDK.png)
 
-- Open Gradle Settings
+5. Open Gradle Settings
 
-  - Use the same JDK that you are using with the project.
+   - Use the same JDK that you are using with the project.
 
-    ![](images/GradleSettings.png)
+     ![](images/GradleSettings.png)
 
-- Install the Lombok IntelliJ plugin
+6. Install the Lombok IntelliJ plugin
 
-  - Find `Lombok` in the plugin settings and install it
+   - Find `Lombok` in the plugin settings and install it
 
-    ![](images/Lombok.png)
+     ![](images/Lombok.png)
 
-  - More info here https://projectlombok.org/setup/intellij
-  - Restart IntelliJ IDEA after installing Lombok
+   - More info here https://projectlombok.org/setup/intellij
+   - Restart IntelliJ IDEA after installing Lombok
 
-- Configure annotation processing
+7. Configure annotation processing
 
-  - The Lombok plugin will prompt you to setup an annotation processor
-  - Enable annotation processing, setting IDEA to obtain processors from the project classpath (the default setting)
+   - The Lombok plugin will prompt you to setup an annotation processor
+   - Enable annotation processing, setting IDEA to obtain processors from the project classpath (the default setting)
 
-  ![](images/ConfigureAnnotationProcessor.png)
+   ![](images/ConfigureAnnotationProcessor.png)
 
 ### 2.1: Running the Development Server via IntelliJ IDEA
 
