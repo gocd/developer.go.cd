@@ -6,7 +6,7 @@
         <title>Introduction · GoCD Developer Documentation</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="Introduction to GoCD Developer documentation, providing help into making open source contributions to GoCD.">
-        <meta name="generator" content="HonKit 7.3.0">
+        <meta name="generator" content="HonKit 8.2.0">
         
         
         
@@ -152,7 +152,7 @@
                                 
                                 <html><head></head><body><h2 id="gocd-developer-documentation"><a name="gocd-developer-documentation" class="plugin-anchor" href="#gocd-developer-documentation"><i class="fa fa-link" aria-hidden="true"></i></a>GoCD Developer Documentation</h2>
 <p>This documentation should allow you to setup your development environment to work on the <a href="https://github.com/gocd/gocd" target="_blank">codebase</a> for <a href="https://www.gocd.org" target="_blank">GoCD</a>, a free and open-source Continuous Delivery server.</p>
-<hr></hr>
+<hr>
 <h1 id="setting-up-your-development-environment"><a name="setting-up-your-development-environment" class="plugin-anchor" href="#setting-up-your-development-environment"><i class="fa fa-link" aria-hidden="true"></i></a>Setting up your development environment</h1>
 <h2 id="step-1-get-the-code-and-run-a-local-build"><a name="step-1-get-the-code-and-run-a-local-build" class="plugin-anchor" href="#step-1-get-the-code-and-run-a-local-build"><i class="fa fa-link" aria-hidden="true"></i></a>Step 1: Get the code and run a local build</h2>
 <p>GoCD requires the following software packages to do a basic build without running all the unit/functional/integration tests.</p>
@@ -171,11 +171,11 @@
 <pre><code class="lang-bash">brew install git
 git <span class="hljs-built_in">clone</span> https://www.github.com/gocd/gocd
 <span class="hljs-built_in">cd</span> gocd
-mise install --<span class="hljs-built_in">yes</span> <span class="hljs-comment"># Installs recommended tools from https://github.com/gocd/gocd/blob/master/mise.toml</span>
+mise install <span class="hljs-attr">--yes</span> <span class="hljs-comment"># Installs recommended tools from https://github.com/gocd/gocd/blob/master/mise.toml</span>
 </code></pre>
 <p>Minimal <strong>Homebrew-only</strong> setup:</p>
 <pre><code class="lang-bash">brew install git temurin25 node@26
-npm install -g corepack
+npm install <span class="hljs-attr">-g</span> corepack
 git <span class="hljs-built_in">clone</span> https://www.github.com/gocd/gocd
 </code></pre>
 <h3 id="for-windows-users"><a name="for-windows-users" class="plugin-anchor" href="#for-windows-users"><i class="fa fa-link" aria-hidden="true"></i></a>For Windows Users</h3>
@@ -192,7 +192,7 @@ scoop bucket add extras
 scoop install mise extras/vcredist2022
 git <span class="hljs-built_in">clone</span> https://www.github.com/gocd/gocd
 <span class="hljs-built_in">cd</span> gocd
-mise install --<span class="hljs-built_in">yes</span> <span class="hljs-comment"># Installs recommended tools from https://github.com/gocd/gocd/blob/master/mise.toml</span>
+mise install <span class="hljs-attr">--yes</span> <span class="hljs-comment"># Installs recommended tools from https://github.com/gocd/gocd/blob/master/mise.toml</span>
 </code></pre>
 <h3 id="validate-that-you-can-build"><a name="validate-that-you-can-build" class="plugin-anchor" href="#validate-that-you-can-build"><i class="fa fa-link" aria-hidden="true"></i></a>Validate that you can build</h3>
 <p>Validate the basics to bootstrap a local dev environment first. It may take a few minutes to run the first time, so maybe go grab a coffee</p>
@@ -211,40 +211,42 @@ go-agent-16.7.0-3795.zip  go-server-16.7.0-3795.zip
 <p>For TypeScript, JavaScript, Sass, Ruby, and other parts, some of us use other editors, such as Visual Studio Code, Sublime Text, Vim, Emacs, etc. That is completely optional.</p>
 <ol>
 <li><p>Re-run the prepare from the steps above:</p>
-<pre><code class="lang-bash"> ./gradlew prepare
+<pre><code class="lang-bash">./gradlew prepare
 </code></pre>
 </li>
 <li><p>After the preparation phase has succeeded, open the project in IDEA by opening the <code>build.gradle</code> file in the top level of the working directory and choosing to "Open as Project".</p>
 </li>
 <li><p>At this point, IntelliJ IDEA is probably prompting you if you want to import the project using gradle. Click <em>Import Gradle Project</em>.</p>
-<p><img src="images/GradleImport.png" alt=""></img></p>
+<p><img src="images/GradleImport.png" alt=""></p>
 </li>
 <li><p>Open project settings.</p>
 <ul>
-<li>Select a Java 25 JDK. While other JDKs might work, GoCD now ships with LTS versions only so you will be safest with that. There is an IntelliJ <code>mise</code> plugin which can auto-select this for you, if you are both using mise, and install this plugin.</li>
+<li><p>Select a Java 25 JDK. While other JDKs might work, GoCD now ships with LTS versions only so you will be safest with that. There is an IntelliJ <code>mise</code> plugin which can auto-select this for you, if you are both using mise, and install this plugin.</p>
+</li>
 <li><p>Change the project language level to Java 21.</p>
-<p><img src="images/ProjectSettings.png" alt=""></img></p>
+<p><img src="images/ProjectSettings.png" alt=""></p>
 </li>
 <li><p><strong>OPTIONAL for IDEA Ultimate Edition</strong>: Setup a JRuby SDK (use <code>$GOCD_HOME/server/scripts/jruby</code>) as the JRuby binary (Ruby support is only available to Ultimate Edition users)</p>
-<p><img src="images/JRubySDK.png" alt=""></img></p>
+<p><img src="images/JRubySDK.png" alt=""></p>
 </li>
 </ul>
 </li>
 <li><p>Open Gradle Settings</p>
 <ul>
 <li><p>Use the same JDK that you are using with the project.</p>
-<p><img src="images/GradleSettings.png" alt=""></img></p>
+<p><img src="images/GradleSettings.png" alt=""></p>
 </li>
 </ul>
 </li>
 <li><p>Install the Lombok IntelliJ plugin</p>
 <ul>
 <li><p>Find <code>Lombok</code> in the plugin settings and install it</p>
-<p><img src="images/Lombok.png" alt=""></img></p>
+<p><img src="images/Lombok.png" alt=""></p>
 </li>
 <li><p>More info here <a href="https://projectlombok.org/setup/intellij" target="_blank">https://projectlombok.org/setup/intellij</a></p>
 </li>
-<li>Restart IntelliJ IDEA after installing Lombok</li>
+<li><p>Restart IntelliJ IDEA after installing Lombok</p>
+</li>
 </ul>
 </li>
 <li><p>Configure annotation processing</p>
@@ -252,58 +254,62 @@ go-agent-16.7.0-3795.zip  go-server-16.7.0-3795.zip
 <li>The Lombok plugin will prompt you to setup an annotation processor</li>
 <li>Enable annotation processing, setting IDEA to obtain processors from the project classpath (the default setting)</li>
 </ul>
-<p><img src="images/ConfigureAnnotationProcessor.png" alt=""></img></p>
+<p><img src="images/ConfigureAnnotationProcessor.png" alt=""></p>
 </li>
 </ol>
 <h3 id="21-running-the-development-server-via-intellij-idea"><a name="21-running-the-development-server-via-intellij-idea" class="plugin-anchor" href="#21-running-the-development-server-via-intellij-idea"><i class="fa fa-link" aria-hidden="true"></i></a>2.1: Running the Development Server via IntelliJ IDEA</h3>
 <ul>
-<li>Open the class <code>DevelopmentServer</code></li>
+<li><p>Open the class <code>DevelopmentServer</code></p>
+</li>
 <li><p>Right click and select <em>Create 'DevelopmentServer.main()'</em></p>
-<p><img src="images/DevelopmentServerCreate.png" width="300px"></img></p>
+<img src="images/DevelopmentServerCreate.png" width="300px">
 </li>
 <li><p>Configure the DevelopmentServer JVM args</p>
 <ul>
 <li><p><strong>VM Options</strong>:</p>
-<pre><code> -Xmx2g
- --add-opens=java.base/java.lang=ALL-UNNAMED
- --add-opens=java.base/java.util=ALL-UNNAMED
- --add-opens=java.base/sun.nio.ch=ALL-UNNAMED
- --add-opens=java.base/java.io=ALL-UNNAMED
- --enable-native-access=ALL-UNNAMED
- --sun-misc-unsafe-memory-access=allow
- -XX:+IgnoreUnrecognizedVMOptions
-</code></pre><p> <em>For Java 16+ compatibility</em>. GoCD server requires certain JDK packages to have <a href="https://blogs.oracle.com/javamagazine/post/a-peek-into-java-17-continuing-the-drive-to-encapsulate-the-java-runtime-internals" target="_blank">internals opened for access</a> due to the way it was originally designed. There are
+<pre><code>-Xmx2g
+--add-opens=java.base/java.lang=ALL-UNNAMED
+--add-opens=java.base/java.util=ALL-UNNAMED
+--add-opens=java.base/sun.nio.ch=ALL-UNNAMED
+--add-opens=java.base/java.io=ALL-UNNAMED
+--enable-native-access=ALL-UNNAMED
+--sun-misc-unsafe-memory-access=allow
+-XX:+IgnoreUnrecognizedVMOptions
+</code></pre>
+<p> <em>For Java 16+ compatibility</em>. GoCD server requires certain JDK packages to have <a href="https://blogs.oracle.com/javamagazine/post/a-peek-into-java-17-continuing-the-drive-to-encapsulate-the-java-runtime-internals" target="_blank">internals opened for access</a> due to the way it was originally designed. There are
   also some additional <code>--add-opens</code> required when in debugging mode for use with Rails and <code>sass-embedded</code> compared
   to production mode. If something isn't working, you can check the most up-to-date list of required opens by referring
   to the <code>JvmInternalAccessArgs</code> within the <a href="https://github.com/gocd/gocd/blob/master/buildSrc/src/main/groovy/com/thoughtworks/go/build/InstallerTypeServer.groovy" target="_blank">server Gradle config here</a> and the latest <code>master</code> version of the Gradle Jruby configuration <a href="https://github.com/gocd/gocd/blob/040fdf76cb9e66a465863e1cc10f4fa15c3c994b/buildSrc/src/main/groovy/com/thoughtworks/go/build/JRuby.groovy#L24-L30" target="_blank">here</a></p>
 </li>
-<li><strong>Working dir</strong>: <code>server</code></li>
+<li><p><strong>Working dir</strong>: <code>server</code></p>
+</li>
 <li><p>Select the same JDK you are using for Gradle, and as the project SDK</p>
-<p><img src="images/DevelopmentServerConfig.png" alt=""></img></p>
+<p><img src="images/DevelopmentServerConfig.png" alt=""></p>
 </li>
 </ul>
 </li>
 </ul>
 <h3 id="22-running-development-agent-via-intellij-idea"><a name="22-running-development-agent-via-intellij-idea" class="plugin-anchor" href="#22-running-development-agent-via-intellij-idea"><i class="fa fa-link" aria-hidden="true"></i></a>2.2: Running Development Agent via IntelliJ IDEA</h3>
 <ul>
-<li>Open the class <code>DevelopmentAgent</code></li>
-<li><p>Right click and select <em>Create 'DevelopmentAgent.main()'</em></p>
-<p><img src="images/DevelopmentAgentCreate.png" width="300px"></img></p>
+<li><p>Open the class <code>DevelopmentAgent</code></p>
 </li>
-</ul>
-<ul>
+<li><p>Right click and select <em>Create 'DevelopmentAgent.main()'</em></p>
+<img src="images/DevelopmentAgentCreate.png" width="300px"></li>
 <li><p>Configure the DevelopmentAgent JVM args</p>
 <ul>
 <li><p><strong>VM Options</strong>:</p>
-<pre><code> --enable-native-access=ALL-UNNAMED
- --sun-misc-unsafe-memory-access=allow
- -XX:+IgnoreUnrecognizedVMOptions
-</code></pre><p>If something isn't working, you can check the most up-to-date list of required opens by referring
+<pre><code>--enable-native-access=ALL-UNNAMED
+--sun-misc-unsafe-memory-access=allow
+-XX:+IgnoreUnrecognizedVMOptions
+</code></pre>
+<p>If something isn't working, you can check the most up-to-date list of required opens by referring
 to the <code>JvmInternalAccessArgs</code> within the <a href="https://github.com/gocd/gocd/blob/master/buildSrc/src/main/groovy/com/thoughtworks/go/build/InstallerTypeAgent.groovy" target="_blank">agent Gradle config here</a> and the latest <code>master</code> version of the Gradle configuration Gradle Jruby configuration <a href="https://github.com/gocd/gocd/blob/040fdf76cb9e66a465863e1cc10f4fa15c3c994b/buildSrc/src/main/groovy/com/thoughtworks/go/build/JRuby.groovy#L24-L30" target="_blank">here</a></p>
 </li>
-<li><strong>Working dir</strong>: <code>server</code></li>
-<li>Select the same JDK you are using for Gradle, and as the project SDK
-<img src="images/DevelopmentAgentConfig.png" alt=""></img></li>
+<li><p><strong>Working dir</strong>: <code>server</code></p>
+</li>
+<li><p>Select the same JDK you are using for Gradle, and as the project SDK
+<img src="images/DevelopmentAgentConfig.png" alt=""></p>
+</li>
 </ul>
 </li>
 </ul>
@@ -355,23 +361,25 @@ run these tests we recommend you consult <a href="https://github.com/gocd-contri
 <pre><code class="lang-bash">./gradlew allTests <span class="hljs-comment"># All the quicker tests across projects. Excludes server integration tests.</span>
 ./gradlew server:fastUnitTest <span class="hljs-comment"># Only the quicker unit tests for the server</span>
 ./gradlew server:integrationTest <span class="hljs-comment"># The server slow integration tests</span>
-./gradlew common:<span class="hljs-built_in">test</span> --tests P4MaterialTest <span class="hljs-comment"># Example filtering for a specific test</span>
+./gradlew common:<span class="hljs-built_in">test</span> <span class="hljs-attr">--tests</span> P4MaterialTest <span class="hljs-comment"># Example filtering for a specific test</span>
 </code></pre>
 <h3 id="33-running-jrubyrails-rspec-tests-from-the-command-line"><a name="33-running-jrubyrails-rspec-tests-from-the-command-line" class="plugin-anchor" href="#33-running-jrubyrails-rspec-tests-from-the-command-line"><i class="fa fa-link" aria-hidden="true"></i></a>3.3: Running JRuby/Rails RSpec tests from the command line</h3>
 <p>Here are some RSpec specific commands you may find useful —</p>
 <pre><code class="lang-bash">./gradlew rspec <span class="hljs-comment"># run all specs, with default arguments</span>
-./gradlew rspec -Popts=<span class="hljs-string">'--pattern spec/controllers/**/*_spec.rb'</span> <span class="hljs-comment"># to run controller specs</span>
-./gradlew rspec -Popts=<span class="hljs-string">'--pattern spec/foo/bar_spec.rb'</span> <span class="hljs-comment"># to run a single spec</span>
+./gradlew rspec <span class="hljs-attr">-Popts</span>=<span class="hljs-string">'--pattern spec/controllers/**/*_spec.rb'</span> <span class="hljs-comment"># to run controller specs</span>
+./gradlew rspec <span class="hljs-attr">-Popts</span>=<span class="hljs-string">'--pattern spec/foo/bar_spec.rb'</span> <span class="hljs-comment"># to run a single spec</span>
 </code></pre>
 <h3 id="33b-optional-for-ultimate-edition-running-jrubyrails-rspec-tests-from-intellij-idea-ultimate-edition"><a name="33b-optional-for-ultimate-edition-running-jrubyrails-rspec-tests-from-intellij-idea-ultimate-edition" class="plugin-anchor" href="#33b-optional-for-ultimate-edition-running-jrubyrails-rspec-tests-from-intellij-idea-ultimate-edition"><i class="fa fa-link" aria-hidden="true"></i></a>3.3b: [OPTIONAL for Ultimate Edition] Running JRuby/Rails RSpec tests from IntelliJ IDEA Ultimate Edition</h3>
 <ol>
 <li><p>Ensure that your project module "server&gt;server_test" is setup properly.</p>
 <ol>
-<li>Click "File menu &gt; Project Structure"</li>
-<li>Select "Modules" in the "Project Structure" dialog</li>
+<li><p>Click "File menu &gt; Project Structure"</p>
+</li>
+<li><p>Select "Modules" in the "Project Structure" dialog</p>
+</li>
 <li><p>Navigate to "server&gt;server_test" and right-click to add "JRuby" (select the right jruby version). Then right click to add "JRuby on Rails"</p>
-<p><img src="images/idea-configure-module-add-jruby.png" alt=""></img></p>
-<p><img src="images/idea-configure-module-add-rails.png" alt=""></img></p>
+<p><img src="images/idea-configure-module-add-jruby.png" alt=""></p>
+<p><img src="images/idea-configure-module-add-rails.png" alt=""></p>
 </li>
 </ol>
 </li>
@@ -383,7 +391,7 @@ run these tests we recommend you consult <a href="https://github.com/gocd-contri
 <li>Select <code>rspec</code> from <code>&lt;project-directory&gt;/server/scripts/jruby/rspec</code></li>
 <li>Set the working directory to <code>&lt;project-directory&gt;/server/src/main/webapp/WEB-INF/rails</code></li>
 <li>Set the <code>Ruby SDK</code> option to <code>Use other SDK and 'rspec' gem</code> with the dropdown set to the correct version of JRuby that you configured above, e.g <code>jruby-9.3.7.0</code>
-<img src="images/idea-configure-rspec.png" alt=""></img></li>
+<img src="images/idea-configure-rspec.png" alt=""></li>
 <li>Click <code>Apply</code> to save</li>
 <li>Open a spec file and run it <code>Run -&gt; Run 'somefile_spec.rb'</code>, or <code>Ctrl+Shift+F10</code></li>
 </ol>
@@ -490,7 +498,7 @@ server is seeing at startup.</p>
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"description":"Introduction to GoCD Developer documentation, providing help into making open source contributions to GoCD.","keywords":"open source contribution, continuous delivery open source, code contribution, gocd plugins, open source plugins, continuous delivery plugins, gocd environment, development environment, gocd open source, open source continuous delivery, setup gocd locally","title":"Introduction","level":"1.1","depth":1,"dir":"ltr"},"config":{"plugins":["anchors","redirect","collapsible-menu","@dogatana/page-toc-button"],"root":"source","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"collapsible-menu":{},"search":{},"@dogatana/page-toc-button":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"redirect":{},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","honkit":">= 3.2.2","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"INTRO.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"GoCD Developer Documentation","links":{"sidebar":{"Home":"https://www.gocd.org","Contribute":"https://github.com/gocd/developer.go.cd/"},"sharing":{"google":"https://www.gocd.org","facebook":"https://www.gocd.org","twitter":"https://www.gocd.org","all":"https://www.gocd.org"}},"gitbook":"*","description":"Documentation describing the development environment, technology stack and architecture of GoCD."},"file":{"path":"INTRO.md","mtime":"2027-01-01T07:11:58.136Z","type":"markdown"},"gitbook":{"version":"7.3.0","time":"2027-01-01T07:12:08.479Z"},"basePath":".","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"description":"Introduction to GoCD Developer documentation, providing help into making open source contributions to GoCD.","keywords":"open source contribution, continuous delivery open source, code contribution, gocd plugins, open source plugins, continuous delivery plugins, gocd environment, development environment, gocd open source, open source continuous delivery, setup gocd locally","title":"Introduction","level":"1.1","depth":1,"dir":"ltr"},"config":{"plugins":["anchors","redirect","collapsible-menu","@dogatana/page-toc-button"],"root":"source","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"collapsible-menu":{},"search":{},"@dogatana/page-toc-button":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"page-toc-button":{"maxTocDepth":2,"minTocSize":2},"redirect":{},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"honkit":">= 3.2.2","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"INTRO.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"GoCD Developer Documentation","links":{"sidebar":{"Home":"https://www.gocd.org","Contribute":"https://github.com/gocd/developer.go.cd/"},"sharing":{"google":"https://www.gocd.org","facebook":"https://www.gocd.org","twitter":"https://www.gocd.org","all":"https://www.gocd.org"}},"gitbook":"*","description":"Documentation describing the development environment, technology stack and architecture of GoCD."},"file":{"path":"INTRO.md","mtime":"2027-01-01T07:44:36.600Z","type":"markdown"},"gitbook":{"version":"8.2.0","time":"2027-01-01T07:44:46.620Z"},"basePath":".","book":{"language":""}}</script>
 </div>
 
         
