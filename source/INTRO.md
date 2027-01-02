@@ -203,7 +203,7 @@ materials and some tool-specific task runners. If you are not worried about runn
 SCM tests
 - Subversion
 - Mercurial
-- Perforce Helix Core Server (`2025.2` specific version required) & Perforce Client (`2022.1+` will likely work, version doesn't have to match)
+- Perforce Helix Core Server (`2026.2` specific version required) & Perforce Client (`2026.2+` will likely work, version doesn't have to match)
 
 Task-specific tests:
 - Apache Ant (already installed if you use mise)
@@ -234,7 +234,7 @@ scoop install mercurial sliksvn chromedriver
 Unfortunately `perforce` and `nant` do not have mise or scoop packages at time of writing. If you need to
 run these tests we recommend you consult https://github.com/gocd-contrib/gocd-oss-cookbooks/blob/de0203ae46868ed95dabf713916b5755e604d805/provision-windows/provision-windows.ps1#L62-L72 for setting these up in a scriptable way.
 
-Alternatively, for Perforce you can use a [full installer](https://cdist2.perforce.com/perforce/r25.2/bin.ntx64/) for both client and server. It will create a service and ask you for a repository root folder. I'd suggest putting it somewhere you don't care about and
+Alternatively, for Perforce you can use a [full installer](https://cdist2.perforce.com/perforce/r26.2/bin.ntx64/) for both client and server. It will create a service and ask you for a repository root folder. I'd suggest putting it somewhere you don't care about and
     then disabling the service. GoCD's tests don't need `p4d` to be running or rely on this root folder - they only need 
     the binary to be available on the `PATH` which the installer does for you.
 
