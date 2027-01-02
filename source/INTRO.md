@@ -223,6 +223,15 @@ brew install subversion mercurial perforce
 
 Non-SCM tools are managed via `mise` so you should have them installed already if you followed the recommended minimal approach.
 
+Perforce server isn't available via Homebrew, so you'll need to download and put on the path, e.g with `~/.local/bin` on
+your path:
+
+```shell
+mkdir -p ~/.local/bin && curl --fail --location https://cdist2.perforce.com/perforce/r26.2/bin.macosx12arm64/p4d -O && chmod +x p4d && mv p4d ~/.local/bin
+```
+
+You might get a MacOS gatekeeper warning when you first run the `p4d` binary, so you may need to allow it in your security settings.
+
 #### For Windows Users
 
 The easiest way to get the additional packages is by using [Scoop](https://scoop.sh)
